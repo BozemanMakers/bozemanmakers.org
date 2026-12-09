@@ -393,16 +393,6 @@ a:hover {
   font-size: 0.875rem;
 }
 
-.strip .dot {
-  display: inline-block;
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-right: 0.5rem;
-  border-radius: 50%;
-  background: var(--enamel-lamp);
-  box-shadow: 0 0 0 0.1875rem var(--paper);
-}
-
 /* Page sections --------------------------------------------------------- */
 
 .page-intro,

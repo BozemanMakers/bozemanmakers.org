@@ -21,7 +21,7 @@
 | `/tools/` | `/tools/` | 200 | Same path; content rewritten, anchors preserved |
 | `/organization/` | `/organization/` | 200 | Same path; bylaws canonical here (decision D2) |
 | `/contact/` | `/contact/` | 200 | Same path — **the wiki FAQ links here** |
-| `/thank-you/` | `/thank-you/` | 200 | Same path; form success + optional donation return |
+| `/thank-you/` | `/thank-you/` | 200 | Same path; now the Memberful new-member page (form success moved to `/message-sent/`) |
 | `/hebocon/` | `/` *(recommended)* | 301 | Stale 2021 event. Alternative: `/hebocon/ → https://wiki.bozemanmakerspace.com/books/other` if archived |
 | `/hebocon` | `/` | 301 | Non-slash form |
 | `/home`, `/index.php` | `/` | 301 | WordPress.com defaults; keep for old bookmarks |
@@ -164,6 +164,7 @@ CDN; don't try to redirect them.
 /contact                  /contact/                               301
 /thank-you                /thank-you/                             301
 /membership               /membership/                            301
+/message-sent             /message-sent/                          301
 ```
 
 `_redirects` rules are evaluated top-down and do not inherit the query string; Workers static assets adds
@@ -189,7 +190,8 @@ commands in §8.
 | Google Business Profile | Website URL | Confirm/refresh |
 | MailerLite email templates/footer | Site URL, contact URL | Check for `/hebocon/` or old paths |
 | Memberful plan descriptions / emails | Site + contact URLs | Check |
-| PayPal button return URL | `/thank-you/` | Verify it still points at the preserved path |
+| Memberful post-checkout redirect | `/thank-you/` | Verify it points at the new-member page |
+| Stripe donation confirmation | Stripe-hosted page or a site URL | Check; `/thank-you/` is new-member copy now, so don't send donors there |
 | Slack channel topics | Site URL | Optional |
 | Printed flyers / posters | `bozemanmakers.org/contact/` | No change needed |
 
@@ -199,13 +201,14 @@ commands in §8.
 BASE=https://bozemanmakers.org
 
 # 1. Pages resolve with 200 on the exact existing paths
-for p in / /tools/ /organization/ /contact/ /thank-you/; do
+for p in / /tools/ /organization/ /contact/ /thank-you/ /membership/ /message-sent/; do
   printf '%-16s ' "$p"; curl -s -o /dev/null -w '%{http_code}\n' "$BASE$p"
 done
 
 # 2. Retired/legacy URLs 301 to the intended target
 for p in /hebocon/ /hebocon /home /index.php /feed/ /comments/feed/ /author/robl015/ \
-         /news-sitemap.xml /osd.xml /wp-login.php /tools /organization /contact; do
+         /news-sitemap.xml /osd.xml /wp-login.php /tools /organization /contact \
+         /thank-you /membership /message-sent; do
   printf '%-20s ' "$p"
   curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}\n' "$BASE$p"
 done

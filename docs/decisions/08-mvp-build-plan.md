@@ -171,7 +171,7 @@ public/  _redirects, _headers, .assetsignore, robots.txt, forms/member-and-guest
 ## 5. Contact form
 
 `POST /api/contact` in a Worker: honeypot + rate limit, input validation, send to
-`makers@bozemanmakers.com` with `reply-to` = submitter, `303` redirect to `/thank-you/` on success. A visible
+`makers@bozemanmakers.com` with `reply-to` = submitter, `303` redirect to `/message-sent/` on success (`/thank-you/` is now the new-member page). A visible
 `mailto:` fallback stays on the page. **Turnstile is optional** — add it only if spam gets through the
 honeypot; it is the one third-party script on the site.
 
@@ -180,7 +180,8 @@ MailChannels is believed to have ended free sending for Workers in 2024 — veri
 
 Resend needs DNS records to verify the sending domain, and DNS is still at WordPress.com. Either add those
 records at WordPress.com DNS now, or keep the preview in Resend test mode (delivers only to the account
-owner's address) until cutover. **Decision pending.**
+owner's address) until cutover. **Resolved (2026-12-09): Resend is set up.** A real test submission
+still needs to confirm delivery.
 
 ---
 
@@ -216,4 +217,4 @@ secondary decisions D9–D14.
 
 - [ ] **Hero photo:** keep `img_0426-1.jpeg`, or supply a better shop photo?
 - [ ] **Tools intro sentence:** keep as-is despite "this list", or placeholder?
-- [ ] **Resend before cutover:** add records at WordPress.com DNS now, or test mode until DNS moves?
+- [x] **Resend before cutover:** set up (2026-12-09).

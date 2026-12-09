@@ -38,7 +38,7 @@ The site and the wiki **disagree in a few places**, and some claims need an offi
 | # | Claim | Where it appears | Action |
 | --- | --- | --- | --- |
 | V1 | **2026 officers**: Madison Swords (Pres.), Sam Koepnick (VP), Spencer Cornish (Treas.), Brett Thompson (Sec.) | Site `/organization/` **and** wiki Current Officers | Confirm current (annual elections are in September per the bylaws) |
-| V2 | Membership: **$50 Standard / $20 Student Age** | Site pricing cards, wiki FAQ, Memberful plans `75972`/`78970` | Confirm both the price and that Memberful's plan descriptions match (plan `78970` was College Age 18–25; the site label is now Student Age) |
+| V2 | Membership: **$50 Standard / $20 Student Age / $80 Household** (two adults at one address; third adult +$40) | Site pricing cards, wiki FAQ, Memberful plans `75972`/`78970`/`146263` | Confirm the prices and that Memberful's plan descriptions match (plan `78970` was College Age 18–25; the site label is now Student Age). Household is new; check the wiki FAQ mentions it |
 | V3 | Hours: **public Thursdays 6:30–8:00 PM**, members 24/7 | Site footer + home, wiki FAQ | Confirm no seasonal change |
 | V4 | Address: **10 Innovation Ln Unit D, rear entrance** | Site footer/home, wiki FAQ | Confirm; also confirm the Google Maps pin (`goo.gl/maps/jH1bcA8uk3vs2Th87`) still lands on the right building |
 | V5 | **Security deposit** mentioned in the bylaws ("monthly membership fee and security deposit as determined by the officers") | Bylaws Art. 2 §2, §6 | The site says nothing about a deposit and Memberful charges only the monthly plan — is a deposit still collected? Clarify or clean up the bylaws text |
@@ -47,7 +47,7 @@ The site and the wiki **disagree in a few places**, and some claims need an offi
 | V8 | **3D printer model**: site says "Prusa 13 Mk3" | `/tools/` | Almost certainly a typo for **Prusa i3 MK3(S+)** — confirm exact model and add a wiki page |
 | V9 | **Laser cutter**: "80 W Omtech CO₂, autofocus, rotary attachment" | `/tools/` | Confirm model number and add the missing wiki page (task W4) |
 | V10 | **Resin printers — two 8K units** | `/tools/` | Confirm make/model; add wiki pages |
-| V11 | Donations are **tax deductible** | Home donate section | Confirm status/501(c)(3) wording with the treasurer; consider adding the **EIN** to the site footer or a nonprofit statement |
+| V11 | Donations are **tax deductible** | Home donate section (Stripe payment link) | Confirm status/501(c)(3) wording with the treasurer; consider adding the **EIN** to the site footer or a nonprofit statement |
 | V12 | Club **founded 2011**; in the current space "since ~2019" | Wiki FAQ only | Confirm before adding to the site or to structured data (`foundingDate`) |
 | V13 | Release form covers **members and guests**, requires 18+ | Home link, PDF | Confirm the PDF is the current version — it is dated 2019 and the text mostly refers to "Guest" |
 | V14 | "Discount class fees" perk | Pricing cards | Confirm classes are actually charged and discounted (no class pages exist today) |
@@ -61,10 +61,11 @@ The site and the wiki **disagree in a few places**, and some claims need an offi
 | WordPress.com admin (site `157042820`) | Export content, confirm plan/billing, keep site up during cutover | ? |
 | Domain registrar for `bozemanmakers.org` | Change nameservers / transfer | ? |
 | DNS zone export (`ns1–3.wordpress.com`) | Recreate MX, SPF, DKIM before the switch | ? |
-| Cloudflare (or chosen DNS/hosting) account | New hosting + DNS | to create |
-| GitHub org/repo | Code, deploys, PR workflow | to create |
+| Cloudflare account | Workers hosting (DNS at cutover) | created |
+| GitHub org/repo | Code, deploys, PR workflow | created (`BozemanMakers/bozemanmakers.org`) |
+| Resend | Contact form mail | set up (2026-12-09) |
 | Memberful admin | Verify plan IDs, portal URL, checkout copy | ? |
-| PayPal business account | Donate button settings + return URL | Treasurer |
+| Stripe account | Donation payment link and its confirmation settings (replaced PayPal) | Treasurer |
 | MailerLite | Newsletter form/embed | ? |
 | Google account that owns the calendar + Photos album | Verify public visibility | ? |
 | BookStack wiki admin | Tasks W1–W12 | ? |
@@ -98,6 +99,7 @@ A shared password manager entry list (not in this repo) should be created during
 2. **Book an officer 20 minutes** to confirm V1–V14; mark each as confirmed with a date.
 3. **Phase 1 capture** is done (assets in the repo); the re-capture/diff was skipped on 2026-11-16 because
    the live site was unchanged.
-4. Scaffold the Astro project and deploy a preview URL so the officers can review before any DNS changes.
+4. ~~Scaffold the Astro project and deploy a preview URL~~ — done; officers review the `workers.dev`
+   preview before any DNS changes.
 5. Only after the preview is approved: do the DNS/email cutover during a quiet weekday, not before a
    Thursday Open Build.

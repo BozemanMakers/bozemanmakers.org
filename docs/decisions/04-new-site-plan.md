@@ -169,10 +169,10 @@ DNS (including apex flattening), free Web Analytics, and `_redirects`/`_headers`
 | Need | Today | New site |
 | --- | --- | --- |
 | Membership signup/manage | Memberful links | **Unchanged** — keep plan IDs `75972`, `78970`, portal `/auth/sign_in` |
-| Donations | PayPal hosted button | Keep; ensure the button's return URL points at `/thank-you/` |
+| Donations | PayPal hosted button | **Replaced (2026-12) with a Stripe payment link** (`org.donate` in `src/data/org.ts`) |
 | Newsletter | MailerLite share link | Keep link; optionally embed the MailerLite form inline |
 | Events | Google Calendar iframe | Verify the calendar is **public**; embed an `.ics`-backed widget or a published calendar if not |
-| Contact form | Jetpack Forms (WordPress.com) | **Replace** with a **Cloudflare Worker** (`worker/index.ts` + `worker/contact.ts`) that validates input and sends via a transactional mail provider (Resend/Postmark free tier). Honeypot + Turnstile; success → `/thank-you/`; keep a visible `mailto:` fallback. The handler is deliberately one small file so it can be swapped for Formspree/another host if the stack ever changes |
+| Contact form | Jetpack Forms (WordPress.com) | **Replace** with a **Cloudflare Worker** (`worker/index.ts` + `worker/contact.ts`) that validates input and sends via a transactional mail provider (Resend/Postmark free tier). Honeypot (Turnstile optional, off for now); success → `/message-sent/`; keep a visible `mailto:` fallback. The handler is deliberately one small file so it can be swapped for Formspree/another host if the stack ever changes |
 | Release form | PDF on wp.com uploads | Re-host at `/forms/member-and-guest-release.pdf`, link with file size + "PDF" |
 | Analytics | WordPress.com stats | Cloudflare Web Analytics (cookieless) or none |
 | Search | WordPress search | Not needed (wiki has its own search) |
@@ -246,7 +246,7 @@ individual — confirm in `06-open-questions.md`.
 
 - [ ] Contact form backend + spam protection; success route to `/thank-you/`.
 - [ ] Calendar embed verified publicly.
-- [ ] Memberful/MailerLite/PayPal links checked end-to-end (test checkout in test mode if available).
+- [ ] Memberful/MailerLite/Stripe links checked end-to-end (test checkout in test mode if available).
 - [ ] Analytics (optional).
 
 ### Phase 5 — QA
@@ -288,7 +288,8 @@ individual — confirm in `06-open-questions.md`.
 | Contact form | Included in WP.com plan | $0–$10/mo (free tiers likely sufficient) |
 | Analytics | Included (WP.com stats) | $0 (Cloudflare Web Analytics) |
 | Email hosting | Rackspace (separate) | Unchanged |
-| Memberful / PayPal / MailerLite | Existing | Unchanged |
+| Memberful / MailerLite | Existing | Unchanged |
+| Stripe (donations) | New | Replaced PayPal |
 | **Website total** | **≈ $96–300/yr** | **≈ $12–20/yr** |
 
 Full comparison with the alternatives, including Netlify's credit-based free plan, is in

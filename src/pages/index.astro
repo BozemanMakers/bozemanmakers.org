@@ -18,7 +18,6 @@ const meta = microcopy.meta.home;
   <!-- source: archive/home.md:L12-L14 -->
   <section class="hero bzm-gridpaper">
     <div>
-      <p class="bzm-label">{org.tagline}</p>
       <h1>Welcome</h1>
       <p class="hero-address">
         <a href={org.mapUrl}>{org.address.display}</a><br />
@@ -35,7 +34,7 @@ const meta = microcopy.meta.home;
 
   <!-- source: footer hours line, docs/decisions/01-current-site-audit.md:L155-L156 -->
   <div class="strip">
-    <span><span class="dot"></span><strong>{org.hours.publicLabel}</strong></span>
+    <span><strong>{org.hours.publicLabel}</strong></span>
     <span class="data">
       {org.hours.public} · {org.hours.membersLabel}: {org.hours.members}
     </span>
