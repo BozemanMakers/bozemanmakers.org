@@ -1,10 +1,19 @@
 // Canonical facts. Edit here, not in page templates.
+// Everything below feeds the pages, the footer, page meta descriptions,
+// the structured data in Base.astro and /llms.txt, so one edit updates them all.
+//
+// Common updates:
+//   hours           public night, times, member access
+//   membership      plans, prices, perks, minimum age
+//   officers        the year and who holds each role (after the September election)
+//   training        red-tool training length, Slack channel for requests
+//
 // Sources: docs/decisions/02-content-inventory.md §1, docs/archive/*.md, live site 2026-11-15.
-// V-numbers refer to the verification list in docs/decisions/06-open-questions.md.
 
 export const org = {
   name: 'Bozeman Makerspace',
   tagline: 'A community workshop in Bozeman Montana',
+  nonprofitStatus: '501(c)(3) nonprofit',
 
   address: {
     street: '10 Innovation Ln Unit D',
@@ -19,18 +28,24 @@ export const org = {
 
   email: 'makers@bozemanmakers.com',
 
+  // When the public night changes, update every line in this block.
   hours: {
     publicLabel: 'Open To The Public',
-    public: 'Thurs 6:30 - 8:00 PM',
-    publicLong: 'Thursdays from 6:30 to 8:00 PM',
+    // Name of the weekly public night (tours, walkthroughs, fob sign-out).
+    publicEvent: 'Open Build',
+    public: 'Thurs 6:30 - 8:00 PM', // short form: hours tables, footer
+    publicLong: 'Thursdays from 6:30 to 8:00 PM', // in sentences
     publicDay: 'Thursday',
-    publicOpens: '18:30',
+    publicDays: 'Thursdays',
+    publicTime: '6:30 - 8:00 PM',
+    publicOpens: '18:30', // 24-hour, for search engines
     publicCloses: '20:00',
     membersLabel: 'Members',
     members: '24/7',
   },
 
   membership: {
+    minAge: 18,
     standard: {
       name: 'Standard',
       price: '$50 / month',
@@ -53,6 +68,23 @@ export const org = {
       'Personal storage locker',
       'Discounted class fees',
     ],
+  },
+
+  // Update after each annual election (September, per the bylaws).
+  officers: {
+    year: 2026,
+    roles: [
+      { role: 'President', name: 'Madison Swords' },
+      { role: 'Vice President', name: 'Sam Koepnick' },
+      { role: 'Treasurer', name: 'Spencer Cornish' },
+      { role: 'Secretary', name: 'Brett Thompson' },
+    ],
+  },
+
+  training: {
+    // Completes "Most trainings take ..."
+    typicalLength: 'less than 30 minutes',
+    slackChannel: '#class-requests',
   },
 
   memberful: {

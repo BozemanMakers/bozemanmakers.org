@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Bylaws from '../content/bylaws.md';
 
+import { org } from '../data/org';
 import { microcopy } from '../content/microcopy';
 
 const meta = microcopy.meta.organization;
@@ -15,12 +16,7 @@ const articles = [
   ['article-6-certification', 'ARTICLE 6 -- Certification'],
 ] as const;
 
-const officers = [
-  ['President', 'Madison Swords'],
-  ['Vice President', 'Sam Koepnick'],
-  ['Treasurer', 'Spencer Cornish'],
-  ['Secretary', 'Brett Thompson'],
-] as const;
+const officersHeading = `${org.officers.year} Officers`;
 ---
 
 <Base title={meta.title} description={meta.description}>
@@ -28,20 +24,22 @@ const officers = [
     <h1>Organization</h1>
     <!-- source: archive/organization.md:L17 -->
     <p class="prose">
-      The Bozeman Makerspace is a 501(c)(3) nonprofit organization. We are 100%
+      The Bozeman Makerspace is a {org.nonprofitStatus} organization. We are 100%
       supported by donations and memberships, have zero paid staff, and are run
       entirely by volunteers.
     </p>
   </div>
 
-  <section class="section" aria-labelledby="2026-officers">
-    <!-- source: archive/organization.md:L19-L25 -->
-    <h2 id="2026-officers">2026 Officers</h2>
+  <!-- id="2026-officers" is a fixed legacy anchor from the old site
+       (docs/decisions/05-url-and-redirect-map.md); keep it when the year changes. -->
+  <section class="section" id="2026-officers" aria-labelledby="officers">
+    <!-- source: archive/organization.md:L19-L25; names and year live in src/data/org.ts -->
+    <h2 id="officers">{officersHeading}</h2>
     <table class="officers">
-      <caption class="visually-hidden">2026 Officers</caption>
+      <caption class="visually-hidden">{officersHeading}</caption>
       <tbody>
         {
-          officers.map(([role, name]) => (
+          org.officers.roles.map(({ role, name }) => (
             <tr>
               <th scope="row">{role}</th>
               <td>{name}</td>

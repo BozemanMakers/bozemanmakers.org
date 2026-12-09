@@ -31,9 +31,9 @@ const meta = microcopy.meta.thankYou;
           we share what we're working on and space news.
         </li>
         <li>
-          <strong>Get your fob and orientation.</strong> Come on a Thursday,
-          {org.hours.public.replace('Thurs ', '')}, to {org.address.display}
-          {' '}{org.address.note}. If Thursdays don't work,
+          <strong>Get your fob and orientation.</strong> Come on a {org.hours.publicDay},
+          {org.hours.publicTime}, to {org.address.display}
+          {' '}{org.address.note}. If {org.hours.publicDays} don't work,
           <a href={`mailto:${org.email}`}>let us know</a> and we'll find another
           time.
         </li>

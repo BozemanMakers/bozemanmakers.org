@@ -10,7 +10,7 @@ import { microcopy } from '../content/microcopy';
 
   <!-- source: archive/home.md:L33-L34 -->
   <p class="membership-rule">
-    Members must be 18+ with a signed
+    Members must be {org.membership.minAge}+ with a signed
     <a href={org.releaseForm} target="_blank" rel="noopener">
       Release Form<span class="visually-hidden"> (PDF, {microcopy.aria.opensNewTab})</span></a>.
   </p>
@@ -18,8 +18,8 @@ import { microcopy } from '../content/microcopy';
   <!-- source: archive/home.md:L30-L37, condensed -->
   <div class="prose">
     <p>
-      Come tour the Makerspace at a Thursday evening
-      Open Build. We'll answer questions, and it's where we do
+      Come tour the Makerspace at a {org.hours.publicDay} evening
+      {org.hours.publicEvent}. We'll answer questions, and it's where we do
       new member walkthroughs and key fob sign-out. If you sign up, please plan
       on attending the next one.
     </p>

@@ -9,11 +9,11 @@ export const microcopy = {
   meta: {
     home: {
       title: 'Bozeman Makerspace – A community workshop in Bozeman Montana',
-      description: `A community workshop in Bozeman, Montana. Open to the public ${org.hours.publicLong} at ${org.address.street}. Members have 24/7 access.`,
+      description: `A community workshop in Bozeman, Montana. Open to the public ${org.hours.publicLong} at ${org.address.street}. Members have ${org.hours.members} access.`,
     },
     membership: {
       title: 'Membership – Bozeman Makerspace',
-      description: `Join the Bozeman Makerspace. Standard ${org.membership.standard.price}, Student Age ${org.membership.college.price} or Household ${org.membership.household.price}, with 24/7 access, all tools and a storage locker.`,
+      description: `Join the Bozeman Makerspace. Standard ${org.membership.standard.price}, Student Age ${org.membership.college.price} or Household ${org.membership.household.price}, with ${org.hours.members} access, all tools and a storage locker.`,
     },
     tools: {
       title: 'Tools – Bozeman Makerspace',
@@ -22,8 +22,7 @@ export const microcopy = {
     },
     organization: {
       title: 'Organization – Bozeman Makerspace',
-      description:
-        'Bozeman Makerspace is a 501(c)(3) nonprofit. Meet the 2026 officers and read the full bylaws.',
+      description: `Bozeman Makerspace is a ${org.nonprofitStatus}. Meet the ${org.officers.year} officers and read the full bylaws.`,
     },
     contact: {
       title: 'Contact – Bozeman Makerspace',
