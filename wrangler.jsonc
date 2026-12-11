@@ -10,6 +10,14 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
+  // Frontend hostnames the contact form's Turnstile tokens must come from.
+  // www redirects to the apex, so only the apex is listed. Never add localhost here;
+  // override it in .dev.vars for local testing instead.
+  "vars": {
+    "TURNSTILE_HOSTNAMES": "bozemanmakers.org"
+  },
+  // Keep variables set in the dashboard (e.g. CONTACT_TO) when deploying.
+  "keep_vars": true,
   "observability": {
     "enabled": true
   }

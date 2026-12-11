@@ -79,12 +79,20 @@ variables in the Worker's **Settings → Variables & Secrets**:
 | `RESEND_API_KEY` | `re_…` | Required |
 | `CONTACT_TO` | `makers@bozemanmakers.com` | Shared officers' mailbox |
 | `CONTACT_FROM` | `Bozeman Makerspace <website@bozemanmakers.com>` | Must be a verified Resend domain |
-| `TURNSTILE_SECRET_KEY` | `0x…` | Optional; only set it after adding the widget |
+| `TURNSTILE_SECRET` | `0x…` | Required; store as a **Secret** |
+
+`TURNSTILE_HOSTNAMES` (`bozemanmakers.org`) is set in `wrangler.jsonc`, not the
+dashboard.
 
 Without `RESEND_API_KEY` the endpoint returns 503 and the page's `mailto:` link
-is the fallback. Turnstile is off by default; the honeypot, a best-effort
-per-IP limit, a cross-origin check and a link filter (no links in the name, at most two
-in the message) are always on.
+is the fallback. Every message must pass [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/):
+the widget on `/contact/` (site key in `src/pages/contact.astro`, action `contact`)
+and a siteverify check in the Worker that requires success, the `contact` action
+and a hostname from `TURNSTILE_HOSTNAMES`. It fails closed: if the secret is
+missing or siteverify errors, messages are rejected and the `mailto:` link is
+the fallback. The honeypot, a best-effort per-IP limit, a cross-origin check
+and a link filter (no links in the name, at most two in the message) also run.
+Visitors without JavaScript can't pass Turnstile and should use email.
 
 ## Deploy
 

@@ -1,14 +1,69 @@
 // Contact handler for POST /api/contact.
-// Origin check, honeypot, best-effort rate limit, link filter, optional Turnstile,
+// Origin check, honeypot, best-effort rate limit, link filter, Turnstile,
 // then Resend.
-// Environment variables (Worker settings, not the repo):
-//   RESEND_API_KEY, CONTACT_TO, CONTACT_FROM, TURNSTILE_SECRET_KEY (optional)
+// Environment variables:
+//   RESEND_API_KEY, CONTACT_TO, CONTACT_FROM, TURNSTILE_SECRET (Worker secrets)
+//   TURNSTILE_HOSTNAMES (comma-separated, set in wrangler.jsonc vars)
 
 export interface ContactEnv {
   RESEND_API_KEY?: string;
   CONTACT_TO?: string;
   CONTACT_FROM?: string;
-  TURNSTILE_SECRET_KEY?: string;
+  TURNSTILE_SECRET?: string;
+  TURNSTILE_HOSTNAMES?: string;
+}
+
+// Must match data-action on the widget in src/pages/contact.astro.
+const TURNSTILE_ACTION = 'contact';
+
+type SiteverifyResult = { success?: boolean; action?: string; hostname?: string };
+
+// Fails closed: a missing secret or hostname list, a bad token, or a
+// siteverify error all reject the message.
+async function passesTurnstile(form: FormData, env: ContactEnv, ip: string): Promise<boolean> {
+  const token = form.get('cf-turnstile-response');
+  const expectedHostnames = new Set(
+    (env.TURNSTILE_HOSTNAMES ?? '')
+      .split(',')
+      .map((hostname) => hostname.trim())
+      .filter(Boolean),
+  );
+
+  if (
+    !env.TURNSTILE_SECRET ||
+    typeof token !== 'string' ||
+    token.length === 0 ||
+    token.length > 2048 ||
+    expectedHostnames.size === 0
+  ) {
+    return false;
+  }
+
+  let result: SiteverifyResult;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      signal: AbortSignal.timeout(10_000),
+      body: new URLSearchParams({
+        secret: env.TURNSTILE_SECRET,
+        response: token,
+        remoteip: ip,
+      }),
+    });
+    if (!res.ok) throw new Error(`siteverify ${res.status}`);
+    result = (await res.json()) as SiteverifyResult;
+  } catch (err) {
+    console.error('Turnstile siteverify error', err);
+    return false;
+  }
+
+  return (
+    result.success === true &&
+    result.action === TURNSTILE_ACTION &&
+    typeof result.hostname === 'string' &&
+    expectedHostnames.has(result.hostname)
+  );
 }
 
 const LIMITS = { name: 200, email: 320, message: 5000 };
@@ -120,30 +175,11 @@ export async function handleContact(
     return errorPage('Please remove some links and try again, or email us instead.');
   }
 
-  // Optional Turnstile. Only enable it when the widget is on the page and the
-  // secret is set; otherwise every submission would fail verification.
-  if (env.TURNSTILE_SECRET_KEY) {
-    const token = clean(form.get('cf-turnstile-response'));
-    if (!token) {
-      return errorPage('Please complete the verification and try again.');
-    }
-
-    const verify = await fetch(
-      'https://challenges.cloudflare.com/turnstile/v0/siteverify',
-      {
-        method: 'POST',
-        headers: { 'content-type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          secret: env.TURNSTILE_SECRET_KEY,
-          response: token,
-          remoteip: ip,
-        }),
-      },
+  if (!(await passesTurnstile(form, env, ip))) {
+    return errorPage(
+      'We could not verify that you are not a bot. Please go back, complete the check and try again, or email us instead.',
+      403,
     );
-    const result = (await verify.json()) as { success?: boolean };
-    if (!result.success) {
-      return errorPage('Verification failed. Please try again.');
-    }
   }
 
   if (!env.RESEND_API_KEY || !env.CONTACT_TO || !env.CONTACT_FROM) {

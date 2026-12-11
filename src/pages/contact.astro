@@ -9,6 +9,10 @@ import { wiki } from '../data/wiki';
 import { microcopy } from '../content/microcopy';
 
 const meta = microcopy.meta.contact;
+
+// Cloudflare Turnstile site key (public). The matching secret is the Worker's
+// TURNSTILE_SECRET; worker/contact.ts checks the "contact" action.
+const turnstileSiteKey = '0x4AAAAAAGrI6dL2jLOY1-Me';
 ---
 
 <Base title={meta.title} description={meta.description}>
@@ -53,6 +57,9 @@ const meta = microcopy.meta.contact;
             autocomplete="off"
           />
         </div>
+
+        <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="contact"></div>
+        <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
         <div>
           <Button type="submit" variant="primary">{microcopy.form.submit}</Button>
