@@ -27,7 +27,6 @@ const turnstileSiteKey = '0x4AAAAAAGrI6dL2jLOY1-Me';
 
   <section class="section" aria-label="Contact">
     <div class="contact-grid">
-      <!-- TODO(copy): privacy note near the form (decision D13). -->
       <form class="contact-form" action="/api/contact" method="post">
         <label for="name">
           {microcopy.form.name}
@@ -64,6 +63,12 @@ const turnstileSiteKey = '0x4AAAAAAGrI6dL2jLOY1-Me';
         <div>
           <Button type="submit" variant="primary">{microcopy.form.submit}</Button>
         </div>
+
+        <!-- source: owner-approved 2026-12-11 (decision D13) -->
+        <p class="privacy-note">
+          We only use your name and email to reply to you. We don't add you to
+          any mailing list. This form is protected by Cloudflare Turnstile.
+        </p>
       </form>
 
       <div class="contact-card">

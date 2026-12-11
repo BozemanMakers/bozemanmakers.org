@@ -16,13 +16,12 @@ const meta = microcopy.meta.tools;
   <div class="page-intro tools-body" id="tools-at-the-makerspace">
     <h1>Tools</h1>
     <div class="prose">
-      <!-- source: archive/tools.md:L16-L20 -->
-      <!-- TODO(copy): "this list" is a placeholder unless approved as-is (docs/decisions/08-mvp-build-plan.md §3). -->
+      <!-- source: archive/tools.md:L16-L20; owner reword 2026-12-11 (page is category cards, not a list) -->
       <p>
         The Makerspace has <em>many</em> tools, all of which are usable by
-        members. We do our best to keep this list up to date, but we're adding
-        new tools all the time, so stop by for a tour for the most up-to-date
-        list!
+        members. Each category below links to our wiki, which has the details
+        for every tool. We're adding new tools all the time, so stop by for a
+        tour!
       </p>
       <p>
         <strong>
@@ -32,6 +31,7 @@ const meta = microcopy.meta.tools;
       </p>
     </div>
 
+    <h2 class="visually-hidden">Tool categories</h2>
     <div class="card-grid">
       <TicketCard
         href={wiki.books.woodworking}
@@ -68,7 +68,6 @@ const meta = microcopy.meta.tools;
         title="Laser Cutting" icon="⚡"
         id="laser-cutter"
       />
-      <!-- TODO(copy): card title vs wiki book name ("Painting") — confirm the label. -->
       <TicketCard href={wiki.books.painting} title="Painting" icon="🎨" id="painting-coating" />
       <TicketCard href={wiki.books.pottery} title="Pottery" icon="🏺" id="pottery" />
     </div>

@@ -2,6 +2,9 @@
 # search engines already know, serving the same content.
 /sitemap.xml              /sitemap-index.xml                      200
 
+# Old WordPress upload URL for the release form (printed/bookmarked links)
+/wp-content/uploads/2019/01/bms-member-and-guest-release-form.pdf  /forms/member-and-guest-release.pdf  301
+
 # Retired content
 /hebocon/                 /                                       301
 /hebocon                  /                                       301
