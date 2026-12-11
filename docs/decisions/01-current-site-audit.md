@@ -55,6 +55,7 @@ Everything below was observed directly on 2026-11-15 unless marked otherwise.
   change. The MX records must be recreated **before** nameservers change, or club email stops working.
 - Because `makers@bozemanmakers.com` is Rackspace-hosted, the website move does not affect email — as long
   as MX (and any SPF/DKIM/DMARC you add) is preserved.
+  **Correction (2026-12-11):** `bozemanmakers.com` mail (incl. `makers@`) is on **Google Workspace** (its MX is Google); only `bozemanmakers.org` has Rackspace MX, and no `@bozemanmakers.org` address is used by the site.
 - The site lives on `bozemanmakers.org`, the wiki on `bozemanmakerspace.com`, and email on
   `bozemanmakers.com`. This three-domain split is a branding/consistency issue worth a decision.
 

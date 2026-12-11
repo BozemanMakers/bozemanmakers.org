@@ -23,11 +23,11 @@ against reality). Nothing in `04-new-site-plan.md` should be built until D1–D7
 | --- | --- | --- |
 | D8 | Keep a short tool list on `/tools/` at all, or only category cards? | **DECIDED (2026-11-15): category cards only.** Nine cards linking to wiki books, plus the site-owned tool wishlist. No headline-machine list — the wiki owns machine detail. |
 | D9 | Split membership into its own `/membership/` page? | **DECIDED (2026-11-15): yes.** Add `/membership/` as the shop-signage/QR target. The home page keeps its membership section; both use the same shared block and Memberful links. |
-| D10 | Public **Slack** invite on the site? | The wiki tells members to request training in `#class-requests` but nothing links to Slack. A "Join our Slack" CTA would help — needs an invite link that doesn't expire. |
-| D11 | Domain/brand consolidation | Site on `bozemanmakers.org`, wiki on `bozemanmakerspace.com`, email on `bozemanmakers.com`. Decide whether to standardise on one (e.g. serve the site at `bozemanmakerspace.com` and 301 the other) or leave as-is. |
-| D12 | Newsletter embed vs button | Today: a button to the MailerLite share page. Embedding the form on the home page likely increases signups. |
-| D13 | Add a short privacy note / policy? | The form collects names and emails; a one-paragraph note is probably sufficient for a small nonprofit (confirm with the treasurer/officers). |
-| D14 | Do officers want a "Website & IT" wiki book? | Recommended: repo location, deploy steps, accounts, this `docs/` folder, DNS notes. |
+| D10 | Public **Slack** invite on the site? | **DECIDED (2026-12-11): not now.** Members get Slack access at onboarding. Was: The wiki tells members to request training in `#class-requests` but nothing links to Slack. A "Join our Slack" CTA would help — needs an invite link that doesn't expire. |
+| D11 | Domain/brand consolidation | **DECIDED (2026-12-11): leave as is.** Was: Site on `bozemanmakers.org`, wiki on `bozemanmakerspace.com`, email on `bozemanmakers.com`. Decide whether to standardise on one (e.g. serve the site at `bozemanmakerspace.com` and 301 the other) or leave as-is. |
+| D12 | Newsletter embed vs button | **DECIDED (2026-12-11): keep the button** (no third-party script). Was: Today: a button to the MailerLite share page. Embedding the form on the home page likely increases signups. |
+| D13 | Add a short privacy note / policy? | **DECIDED (2026-12-11):** one-line note under the contact form (name/email used only to reply, no mailing list, Turnstile). |
+| D14 | Do officers want a "Website & IT" wiki book? | **DECIDED (2026-12-11): yes.** Draft in `docs/website-and-it.md` to paste into the wiki. Was: Recommended: repo location, deploy steps, accounts, this `docs/` folder, DNS notes. |
 
 ---
 
@@ -37,20 +37,20 @@ The site and the wiki **disagree in a few places**, and some claims need an offi
 
 | # | Claim | Where it appears | Action |
 | --- | --- | --- | --- |
-| V1 | **2026 officers**: Madison Swords (Pres.), Sam Koepnick (VP), Spencer Cornish (Treas.), Brett Thompson (Sec.) | Site `/organization/` **and** wiki Current Officers | Confirm current (annual elections are in September per the bylaws) |
-| V2 | Membership: **$50 Standard / $20 Student Age / $80 Household** (two adults at one address; third adult +$40) | Site pricing cards, wiki FAQ, Memberful plans `75972`/`78970`/`146263` | Confirm the prices and that Memberful's plan descriptions match (plan `78970` was College Age 18–25; the site label is now Student Age). Household is new; check the wiki FAQ mentions it |
-| V3 | Hours: **public Thursdays 6:30–8:00 PM**, members 24/7 | Site footer + home, wiki FAQ | Confirm no seasonal change |
-| V4 | Address: **10 Innovation Ln Unit D, rear entrance** | Site footer/home, wiki FAQ | Confirm; also confirm the Google Maps pin (`goo.gl/maps/jH1bcA8uk3vs2Th87`) still lands on the right building |
-| V5 | **Security deposit** mentioned in the bylaws ("monthly membership fee and security deposit as determined by the officers") | Bylaws Art. 2 §2, §6 | The site says nothing about a deposit and Memberful charges only the monthly plan — is a deposit still collected? Clarify or clean up the bylaws text |
-| V6 | Fob replacement **$5** | Wiki Fee Schedule | Confirm; consider adding to the site ("Lost your fob?") |
-| V7 | **Table saw**: site says *Makita*, wiki documents *Bosch* | `/tools/`, wiki Woodworking | Determine which machine(s) are actually in the shop; fix whichever is wrong |
-| V8 | **3D printer model**: site says "Prusa 13 Mk3" | `/tools/` | Almost certainly a typo for **Prusa i3 MK3(S+)** — confirm exact model and add a wiki page |
-| V9 | **Laser cutter**: "80 W Omtech CO₂, autofocus, rotary attachment" | `/tools/` | Confirm model number and add the missing wiki page (task W4) |
-| V10 | **Resin printers — two 8K units** | `/tools/` | Confirm make/model; add wiki pages |
-| V11 | Donations are **tax deductible** | Home donate section (Stripe payment link) | Confirm status/501(c)(3) wording with the treasurer; consider adding the **EIN** to the site footer or a nonprofit statement |
-| V12 | Club **founded 2011**; in the current space "since ~2019" | Wiki FAQ only | Confirm before adding to the site or to structured data (`foundingDate`) |
-| V13 | Release form covers **members and guests**, requires 18+ | Home link, PDF | Confirm the PDF is the current version — it is dated 2019 and the text mostly refers to "Guest" |
-| V14 | "Discount class fees" perk | Pricing cards | Confirm classes are actually charged and discounted (no class pages exist today) |
+| V1 | **2026 officers**: Madison Swords (Pres.), Sam Koepnick (VP), Spencer Cornish (Treas.), Brett Thompson (Sec.) | Site `/organization/` **and** wiki Current Officers | Confirm current (annual elections are in September per the bylaws) — **CONFIRMED 2026-12-11.** |
+| V2 | Membership: **$50 Standard / $20 Student Age / $80 Household** (two adults at one address; third adult +$40) | Site pricing cards, wiki FAQ, Memberful plans `75972`/`78970`/`146263` | Confirm the prices and that Memberful's plan descriptions match (plan `78970` was College Age 18–25; the site label is now Student Age). Household is new; check the wiki FAQ mentions it — **CONFIRMED 2026-12-11:** prices match Memberful. |
+| V3 | Hours: **public Thursdays 6:30–8:00 PM**, members 24/7 | Site footer + home, wiki FAQ | Confirm no seasonal change — **CONFIRMED 2026-12-11.** |
+| V4 | Address: **10 Innovation Ln Unit D, rear entrance** | Site footer/home, wiki FAQ | Confirm; also confirm the Google Maps pin (`goo.gl/maps/jH1bcA8uk3vs2Th87`) still lands on the right building — **CONFIRMED 2026-12-11:** address and map pin correct. |
+| V5 | **Security deposit** mentioned in the bylaws ("monthly membership fee and security deposit as determined by the officers") | Bylaws Art. 2 §2, §6 | The site says nothing about a deposit and Memberful charges only the monthly plan — is a deposit still collected? Clarify or clean up the bylaws text — **RESOLVED 2026-12-11:** no deposit is collected; the bylaws wording gives officers discretion, so it stays. Site stays silent. |
+| V6 | Fob replacement **$5** | Wiki Fee Schedule | Confirm; consider adding to the site ("Lost your fob?") — **CONFIRMED 2026-12-11:** $5; wiki only, not added to the site. |
+| V7 | **Table saw**: site says *Makita*, wiki documents *Bosch* | `/tools/`, wiki Woodworking | Determine which machine(s) are actually in the shop; fix whichever is wrong — Not on the site since D8 (category cards); wiki fix only. |
+| V8 | **3D printer model**: site says "Prusa 13 Mk3" | `/tools/` | Almost certainly a typo for **Prusa i3 MK3(S+)** — confirm exact model and add a wiki page — Not on the site since D8 (category cards); wiki fix only. |
+| V9 | **Laser cutter**: "80 W Omtech CO₂, autofocus, rotary attachment" | `/tools/` | Confirm model number and add the missing wiki page (task W4) — Not on the site since D8 (category cards); wiki fix only. |
+| V10 | **Resin printers — two 8K units** | `/tools/` | Confirm make/model; add wiki pages — Not on the site since D8 (category cards); wiki fix only. |
+| V11 | Donations are **tax deductible** | Home donate section (Stripe payment link) | Confirm status/501(c)(3) wording with the treasurer; consider adding the **EIN** to the site footer or a nonprofit statement — **CONFIRMED 2026-12-11:** 501(c)(3) and tax-deductible wording accurate; no EIN on the site. |
+| V12 | Club **founded 2011**; in the current space "since ~2019" | Wiki FAQ only | Confirm before adding to the site or to structured data (`foundingDate`) — **CONFIRMED 2026-12-11:** founded 2011. |
+| V13 | Release form covers **members and guests**, requires 18+ | Home link, PDF | Confirm the PDF is the current version — it is dated 2019 and the text mostly refers to "Guest" — **CONFIRMED 2026-12-11:** the 2019 PDF is the current form. |
+| V14 | "Discount class fees" perk | Pricing cards | Confirm classes are actually charged and discounted (no class pages exist today) — **CONFIRMED 2026-12-11:** classes are charged and discounted for members; keep the perk. |
 
 ---
 
@@ -80,7 +80,7 @@ A shared password manager entry list (not in this repo) should be created during
 | Risk | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- |
 | **Email outage** during DNS migration (MX dropped/typo'd) | Medium | High — club email is how members and vendors reach officers | Export the zone, recreate MX first, lower TTL to 300 s a day before, keep the old nameservers for 48 h of testing, verify with `dig` and two test messages |
-| Missing SPF/DMARC invites spoofing or spam-filtering of *outgoing* form mail | High (already true today) | Medium | Publish SPF for Rackspace + a DMARC `p=none` record at cutover; align the form sender with the domain |
+| Missing SPF/DMARC invites spoofing or spam-filtering of *outgoing* form mail | High (already true today) | Medium | Publish SPF for Rackspace + a DMARC `p=none` record at cutover (2026-12-11: `.com` already has Google SPF + DMARC; for `.org`, which sends no mail, publish `v=spf1 -all` + DMARC `p=reject` if no Rackspace mailbox is in use); align the form sender with the domain |
 | Contact form submissions lost after the WP.com plan ends | Medium | Medium | Migrate the form before launch; test delivery; keep `makers@bozemanmakers.com` as a visible fallback |
 | WordPress.com assets (release PDF, hero) disappear when the plan is cancelled | Medium | Medium | Copy all assets into the repo in Phase 1; verify no `wp-content` URLs remain |
 | Site and wiki drift apart again | High over years | Low–Medium | Encode the ownership rule (`03-wiki-content-map.md` §2) and the canonical facts file; make the wiki the only place for tool detail |

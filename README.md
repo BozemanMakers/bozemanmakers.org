@@ -121,9 +121,7 @@ to `/`. The 19 tool anchors and the 29 bylaws anchors are kept at their original
 
 ## Before launch
 
-- Confirm the facts in `docs/decisions/06-open-questions.md` V1–V14 (officers, prices,
-  hours, address, tax-deductible wording).
-- Fill the `TODO(copy)` items: the tools intro sentence and the contact privacy
-  note.
+- ~~Confirm the facts in `docs/decisions/06-open-questions.md` V1–V14~~ (confirmed 2026-12-11).
+- ~~Fill the `TODO(copy)` items~~ (done 2026-12-11).
 - Verify the calendar while logged out, submit the form to a real inbox, and
   check the redirects in `docs/decisions/05-url-and-redirect-map.md` §8.

@@ -270,7 +270,7 @@ individual — confirm in `06-open-questions.md`.
 
 - [ ] Keep the WordPress.com plan active until redirects/analytics look healthy.
 - [ ] Cancel the WordPress.com plan; keep the domain registration (transfer to Cloudflare/registrar of
-      choice) and the Rackspace mailboxes.
+      choice) and the Rackspace mailboxes. **Correction (2026-12-11):** `bozemanmakers.com` mail (incl. `makers@`) is on **Google Workspace** (its MX is Google); only `bozemanmakers.org` has Rackspace MX, and no `@bozemanmakers.org` address is used by the site.
 - [ ] Archive a final WXR export (`Tools → Export`) and the `docs/archive/` copy for the record.
 
 ### Phase 8 — Wiki follow-through
@@ -287,7 +287,7 @@ individual — confirm in `06-open-questions.md`.
 | TLS | Included | Included |
 | Contact form | Included in WP.com plan | $0–$10/mo (free tiers likely sufficient) |
 | Analytics | Included (WP.com stats) | $0 (Cloudflare Web Analytics) |
-| Email hosting | Rackspace (separate) | Unchanged |
+| Email hosting | Rackspace (separate) — see correction below | Unchanged |
 | Memberful / MailerLite | Existing | Unchanged |
 | Stripe (donations) | New | Replaced PayPal |
 | **Website total** | **≈ $96–300/yr** | **≈ $12–20/yr** |
